@@ -35,8 +35,14 @@ export default {
       return receberTrabalheConosco(request, env);
     }
     if (url.pathname === '/api/lead-b2b') {
+      const cors = corsLP(request);
+      if (request.method === 'OPTIONS') return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
       if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
-      return receberLeadB2B(request, env);
+      const resp = await receberLeadB2B(request, env);
+      if (!cors) return resp;
+      const h = new Headers(resp.headers);
+      for (const k in cors) h.set(k, cors[k]);
+      return new Response(resp.body, { status: resp.status, headers: h });
     }
     if (url.pathname === '/api/lead') {
       if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
@@ -123,9 +129,24 @@ async function receberTrabalheConosco(request, env) {
    Envia para o segredo LEAD_B2B_WEBHOOK (ou LEAD_WEBHOOK, se o B2B não existir) e só responde 204 quando o
    webhook aceitou o lead. Sem webhook configurado responde 503 e a página mostra erro, para nenhum lead se perder
    em silêncio. O Apps Script de leads (topo deste arquivo) grava as colunas novas sem mudança: cada chave vira coluna. */
-const CAMPOS_B2B = ['nome', 'empresa', 'telefone', 'segmento', 'faturamento', 'servico', 'canal',
+const CAMPOS_B2B = ['nome', 'empresa', 'email', 'telefone', 'segmento', 'faturamento', 'servico', 'canal',
   'pagina', 'lead_qualificado', 'origem', 'gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign',
   'utm_term', 'utm_content'];
+
+/* LP de campanha em lp.conceitop.com.br (Cloudflare Pages, pasta lp/ deste repositório, nov/2026): envia o lead para
+   esta mesma rota, de outro subdomínio. Só essas origens recebem os cabeçalhos de CORS; o resto segue igual. */
+const ORIGENS_LP = /^https:\/\/(lp\.conceitop\.com\.br|([a-z0-9-]+\.)?lp-conceitop\.pages\.dev)$/;
+function corsLP(request) {
+  const origem = request.headers.get('Origin') || '';
+  if (!ORIGENS_LP.test(origem)) return null;
+  return {
+    'Access-Control-Allow-Origin': origem,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+}
 
 async function receberLeadB2B(request, env) {
   let corpo;

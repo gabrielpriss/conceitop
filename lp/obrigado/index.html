@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recebemos o seu contato | Conceito Prime</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="preload" href="/assets/fonts/cairo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Google Tag Manager (carregamento imediato na página de obrigado, para nunca perder a conversão) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KHLGD4SF');</script>
+<!-- End Google Tag Manager -->
+<style>
+@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo.woff2') format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#000;color:#fff;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+header{padding:22px 20px;border-bottom:1px solid #111;text-align:center}
+header img{width:180px;height:auto;display:inline-block}
+main{flex:1;display:grid;place-items:center;padding:48px 20px}
+.box{max-width:620px;text-align:center}
+.ok{width:76px;height:76px;border-radius:50%;background:#1a9e2c;display:grid;place-items:center;margin:0 auto 24px}
+.ok svg{width:38px;height:38px;stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:32px;line-height:1.2;font-weight:700}
+h1 span{color:#f7c600}
+p{font-size:18px;color:#ddd;margin-top:16px;line-height:1.5}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#1a9e2c;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:8px}
+.wa:hover{background:#157f23}
+.wa svg{width:22px;height:22px;fill:#fff}
+.voltar{display:block;margin-top:22px;color:#bbb;font-size:15px}
+footer{padding:22px;text-align:center;color:#999;font-size:14px}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHLGD4SF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header><img src="/assets/img/logo.webp" alt="Conceito Prime" width="180" height="51"></header>
+<main>
+  <div class="box">
+    <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 data-titulo>Recebemos o seu <span>contato</span></h1>
+    <p>Um consultor da Conceito Prime vai falar com você pelo WhatsApp em horário comercial, de segunda a sexta das 8h às 18h e sábado das 9h às 12h.</p>
+    <p>Se preferir adiantar a conversa, chame agora:</p>
+    <a class="wa" data-wa href="https://wa.me/5541999904764" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Falar no WhatsApp</a>
+    <a class="voltar" href="/">Voltar para a página inicial</a>
+  </div>
+</main>
+<footer>Conceito Prime. Escritórios em Curitiba e Cascavel.</footer>
+<script>
+(function () {
+  'use strict';
+  var dl = window.dataLayer = window.dataLayer || [];
+  var lead = null;
+  try { lead = JSON.parse(sessionStorage.getItem('cp_lead_lp') || 'null'); } catch (e) { lead = null; }
+  /* Conversão "Formulário comercial (site e LPs)": o GTM dispara a tag no evento lead_b2b, o mesmo da /b2b.
+     Só conta quando veio de um envio real desta sessão, uma vez por lead (recarregar a página não duplica). */
+  if (lead && lead.t && !lead.contado) {
+    var ev = { lead_qualificado: !!lead.qualificado, faturamento: lead.faturamento, segmento: lead.segmento, pagina: lead.pagina, canal: 'formulario-lp', lead_id: String(lead.t) };
+    dl.push(Object.assign({ event: 'lead_b2b' }, ev));
+    if (lead.qualificado) dl.push(Object.assign({ event: 'lead_qualificado' }, ev));
+    lead.contado = true;
+    try { sessionStorage.setItem('cp_lead_lp', JSON.stringify(lead)); } catch (e) {}
+  }
+  if (lead && lead.nome) {
+    var nome = String(lead.nome).split(' ')[0].replace(/[<>&"]/g, '');
+    document.querySelector('[data-titulo]').innerHTML = 'Obrigado, <span>' + nome + '</span>!';
+    var msg = 'Olá! Sou ' + lead.nome + ' e acabei de pedir mais informações pela página da Conceito Prime.';
+    document.querySelector('[data-wa]').href = 'https://wa.me/5541999904764?text=' + encodeURIComponent(msg);
+  }
+  document.querySelector('[data-wa]').addEventListener('click', function () { dl.push({ event: 'whatsapp_open', posicao: 'obrigado-lp' }); });
+})();
+</script>
+</body>
+</html>
