@@ -16,8 +16,10 @@
 
 # URLs do WordPress antigo (conceitop.com.br) para não perder o que já está indexado
 /criacao-de-sites/          /#servicos                 301
-/termos-condicoes/          /                          301
-/politica-de-cookies-br/    /                          301
+/termos-condicoes/          /politica-de-privacidade/  301
+/politica-de-cookies-br/    /politica-de-privacidade/#cookies  301
+/politica-de-privacidade    /politica-de-privacidade/  301
+/privacidade/               /politica-de-privacidade/  301
 /mid-connection/            /                          301
 /teste-kaue/                /                          301
 /metform-form/*             /                          301

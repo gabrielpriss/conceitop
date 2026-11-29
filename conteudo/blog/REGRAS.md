@@ -1,6 +1,6 @@
 # Regras do blog da Conceito Prime
 
-Estas regras valem para todo artigo novo ou revisado em conceitop.com.br/blog. A tarefa automática diária publica 2 artigos por dia (frente A e frente B, ver seção 3) e segue este arquivo à risca. Se algo aqui conflitar com o prompt da tarefa, vale este arquivo.
+Estas regras valem para todo artigo novo ou revisado em conceitop.com.br/blog. A tarefa automática roda quatro vezes por semana e segue este arquivo à risca: 1 artigo novo na segunda, na quarta e na sexta, e 1 revisão de artigo existente na terça (seção 2.1). Antes de qualquer escolha de tema, vale o mapa de palavras do `pauta.md` (seção 2.2). (De 2026-10-24 a 2026-11-09 eram 2 artigos novos por dia, um de cada frente; o ritmo mudou em 2026-11-29 porque o volume alto gerou páginas parecidas, revisões forçadas por falta de sinal e nenhum ganho de clique.) Se algo aqui conflitar com o prompt da tarefa, vale este arquivo.
 
 ## 1. Objetivo
 
@@ -17,7 +17,7 @@ Todo tema precisa de **sinal de busca real** em pelo menos uma fonte abaixo, ano
 Fontes, em ordem de peso:
 
 1. **Planejador de palavras-chave do Google Ads** (conta Cprime 2026, 404-812-7952), pelo Chrome: volume médio mensal no Brasil e, quando der, no Paraná e em Santa Catarina. É a fonte principal de volume.
-2. **Search Console** de https://conceitop.com.br/ (pelo Chrome; o Windsor não tem essa propriedade): consultas com impressões em posição 8 a 40 mostram assunto em que já aparecemos e falta página forte. Ignore consultas de spam (cassino, slot, apostas, domínios .online e .site) que sobraram da invasão de 2025.
+2. **Search Console** de https://conceitop.com.br/ (Windsor.ai, conector searchconsole, conta https://conceitop.com.br/, que está conectada desde 2026-10-26; o Chrome serve só como alternativa): consultas com impressões em posição 8 a 40 mostram assunto em que já aparecemos e falta página forte. Ignore consultas de spam (cassino, slot, apostas, domínios .online e .site) que sobraram da invasão de 2025.
 3. **Termos de pesquisa do Google Ads** da conta 404-812-7952 pelo Windsor.ai (conector google_ads, últimos 90 dias): mostram as palavras de quem está pronto para contratar.
 4. **Resultados do Google** pelo WebSearch: perguntas relacionadas, buscas relacionadas e o que os concorrentes ranqueados já publicaram. Serve para confirmar a intenção e achar o ângulo que falta, não para substituir volume.
 5. **Pesquisas do setor** com metodologia declarada (IBGE, CNI, FIEP, FIESC, Sebrae, Google, Think with Google, RD Station, HubSpot, Meta, associações setoriais): para dar dado de apoio dentro do texto.
@@ -26,8 +26,9 @@ Filtros obrigatórios na escolha:
 
 - O termo precisa ter intenção de empresário ou gestor. Exemplo bom: "como aumentar as vendas da empresa", "como montar uma equipe comercial", "funil de vendas b2b", "quanto investir em marketing". Exemplo ruim: "curso de vendas grátis", "como vender no mercado livre", "frases para vender mais", "renda extra vendendo".
 - Nunca repetir a palavra-chave principal nem a pergunta de um artigo existente (`conteudo/blog/posts.json`). Se o tema já existe, melhoramos o artigo antigo e atualizamos o campo `atualizado` em vez de criar outro.
+- Nunca escolher palavra-chave principal que já tenha página dona no mapa de palavras (seção 2.2) nem termo da lista de reservados.
 - Alternar a camada geográfica e a categoria em relação aos últimos 3 artigos da mesma frente (seção 3).
-- Os 2 artigos do mesmo dia nunca têm a mesma palavra-chave principal, a mesma pergunta nem a mesma cidade, e de preferência ficam em categorias diferentes.
+- Dois artigos seguidos nunca têm a mesma cidade, e de preferência ficam em categorias diferentes e tratam dores diferentes.
 
 Sinal mínimo para publicar (volume real e qualificado):
 
@@ -42,13 +43,38 @@ Escada de prioridade (desça um degrau só quando o de cima não tiver tema novo
 3. **Dor do empresário com volume nacional**: vender mais, conseguir clientes, gerar leads, prospecção, equipe comercial (metas, comissão, rotina, indicadores), funil de vendas, CRM, atendimento e tempo de resposta, ticket médio, recompra e pós-venda, vendas pelo WhatsApp (ex.: "como aumentar as vendas", "como conseguir mais clientes", "como montar uma equipe de vendas", "indicadores de vendas").
 4. **Recorte por setor ou modelo**: a mesma dor aplicada a um setor de porte (indústria, distribuidora, serviços B2B, clínica, imobiliária, construtora, varejo, agronegócio) ou a um modelo de venda (venda consultiva, venda recorrente, venda por representantes).
 
-## 3. Camada geográfica: duas frentes por dia
+### 2.1 Revisão semanal (terça)
 
-Toda execução da tarefa diária publica 2 artigos, um de cada frente. A frente sai do campo `local`: cidade do Paraná ou "Paraná" é frente A; "Brasil", outro estado ou cidade fora do Paraná é frente B.
+Na terça a tarefa não cria artigo: escolhe 1 página existente do blog e melhora. A revisão costuma render mais que um artigo novo, porque a página já tem impressões.
 
-**Frente A: Curitiba, região metropolitana e Paraná.** Termo de busca com a cidade ou a região, ou tema de vendas com recorte paranaense (setor forte no estado, polo econômico, dado do estado). Distribuição alvo por semana (7 artigos): 3 de Curitiba ou região metropolitana, 1 de Cascavel ou oeste do Paraná, 2 de outros polos do Paraná e 1 com recorte do estado inteiro. Recorte do estado é tema do artigo, nunca promessa de "atendimento em todo o Paraná".
+Como escolher, nesta ordem (Search Console pelo Windsor, últimos 28 dias, por página e consulta):
 
-**Frente B: contexto amplo.** Tema nacional (Brasil) ou de polo econômico forte fora do Paraná. Distribuição alvo por semana (7 artigos): 4 nacionais, 2 de Santa Catarina e 1 de São Paulo ou de outro polo forte. Empresa fora do Paraná é zona cinzenta na definição de lead qualificado, então o tema local fora do estado precisa ter intenção clara de empresa de porte contratando.
+1. Página dona do mapa (seção 2.2) com consulta de intenção de empresário em posição 8 a 20 e 50 impressões ou mais somadas no termo e variações.
+2. Página que cai na regra de título da seção 4.1 (100 impressões ou mais, posição até 15 e CTR abaixo de 2%).
+3. Página com consulta de intenção de empresário em posição 21 a 40 e 100 impressões ou mais, quando nenhuma das duas acima existir.
+4. Sem nenhuma das anteriores: artigo antigo (2021 e 2022) que conversa com o foco de vender mais (qualificar lead, fidelizar e reter clientes, atendimento que gera vendas, marketing e vendas integrados, atendimento por telefone), reescrito para o empresário.
+
+Não contam como sinal: consultas de marca, spam (cassino, slot, domínios .online e .site), consultas de quem quer aprender ou trabalhar na área e consultas por voz sem intenção de compra como "google quanto custa" e "ok google quanto fica".
+
+O que a revisão faz: responde no texto as consultas que já trazem impressões e ainda não têm resposta clara (seção nova ou pergunta nova no FAQ), confere dados e fontes, reescreve `titulo_seo` e `descricao` só quando a regra da seção 4.1 mandar, acrescenta links internos de 2 artigos relacionados para a página revisada e troca o campo `atualizado`. Nunca troca o `slug`. Cada revisão entra na tabela Revisões do `pauta.md` com a data, a página, o motivo, os números de antes (impressões, cliques, posição e CTR de 28 dias) e o que mudou, para compararmos depois de 28 dias.
+
+### 2.2 Mapa de palavras (página dona)
+
+O `pauta.md` tem a tabela "Mapa de palavras": cada termo comercial ou de tema já coberto tem uma única página dona, que é a página que queremos ver no Google para ele. Regras:
+
+- Antes de escolher o tema, ler o mapa inteiro. Se a palavra-chave candidata (ou variação próxima) já tem página dona, não criamos artigo novo: vira candidata a revisão daquela página.
+- Termos da lista "Reservados" ficam guardados para páginas de serviço que ainda vamos decidir. O blog não cria artigo sobre eles até a reserva sair do mapa.
+- Antes de publicar, puxar no Search Console (Windsor, 28 dias) as consultas da palavra-chave principal por página. Se outra página nossa já aparece para ela, registrar o conflito no mapa e escolher outro tema.
+- Todo artigo novo entra no mapa no mesmo commit, com a palavra-chave principal, as variações e a página dona. Toda revisão atualiza a coluna "Quem aparece hoje" da página revisada.
+- O artigo novo leva link para a página dona do termo comercial mais próximo (por exemplo /b2b/ ou /industrial/) com âncora descritiva, nunca "clique aqui".
+
+## 3. Camada geográfica: duas frentes
+
+Cada artigo novo pertence a uma frente, que sai do campo `local`: cidade do Paraná ou "Paraná" é frente A; "Brasil", outro estado ou cidade fora do Paraná é frente B. Alternamos as frentes entre as execuções: segunda é frente A, quarta é frente B e sexta fica com a frente que tiver o candidato com mais sinal na semana. (Até 2026-11-29, cada execução publicava um artigo de cada frente.)
+
+**Frente A: Curitiba, região metropolitana e Paraná.** Termo de busca com a cidade ou a região, ou tema de vendas com recorte paranaense (setor forte no estado, polo econômico, dado do estado). Distribuição alvo ao longo do mês: metade de Curitiba ou região metropolitana e o resto entre Cascavel e oeste do Paraná, outros polos do Paraná e recorte do estado inteiro. Recorte do estado é tema do artigo, nunca promessa de "atendimento em todo o Paraná".
+
+**Frente B: contexto amplo.** Tema nacional (Brasil) ou de polo econômico forte fora do Paraná. Distribuição alvo ao longo do mês: a maioria nacional, com Santa Catarina, São Paulo ou outro polo forte só quando houver sinal real. Empresa fora do Paraná é zona cinzenta na definição de lead qualificado, então o tema local fora do estado precisa ter intenção clara de empresa de porte contratando.
 
 Ajuste as duas distribuições conforme o volume real encontrado.
 
@@ -150,5 +176,5 @@ Conteúdo:
 2. `python3 scripts/generate-blog.py`.
 3. `npm run build` (o verify precisa terminar com "Site pronto para deploy").
 4. Conferir que `dist/blog/<slug>/index.html` existe, que não há travessão (rodar `python3 -c "import sys;t=open(sys.argv[1]).read();print(t.count(chr(8212))+t.count(chr(8211)))" <arquivo>` no corpo e no posts.json; precisa dar 0) e que o schema FAQPage foi gerado.
-5. Acrescentar a linha em `conteudo/blog/pauta.md` (Publicados, com a frente) e registrar os temas avaliados e descartados.
+5. Acrescentar a linha em `conteudo/blog/pauta.md` (Publicados, com a frente, ou Revisões), atualizar o Mapa de palavras e registrar os temas avaliados e descartados.
 6. Um commit por artigo, com autor "Gabriel Priss <feedxe321@gmail.com>", mensagem "Blog: <título curto>", push na main. O Cloudflare publica em 1 a 2 minutos e o workflow do GitHub avisa o Bing pelo IndexNow.

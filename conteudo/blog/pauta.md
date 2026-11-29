@@ -4,6 +4,62 @@ Registro de tudo o que a pesquisa avaliou. Toda linha leva a fonte do sinal de b
 
 Mudança de foco em 2026-11-09 (pedido do Gabriel): a pauta deixa de ser só mercado imobiliário e passa a ser o que empresas que querem vender mais pesquisam (REGRAS.md, seções 1 e 2). As ideias imobiliárias e as antigas de indústria e B2B do estoque continuam valendo como recorte de setor (degrau 4) ou como revisão, nunca como foco exclusivo.
 
+Mudança de ritmo em 2026-11-29 (pedido do Gabriel): 1 artigo novo na segunda, na quarta e na sexta, e 1 revisão na terça, com o mapa de palavras abaixo valendo antes de qualquer escolha (REGRAS.md, seções 2.1 e 2.2). (Antes: 2 artigos novos por dia, de 2026-10-24 a 2026-11-09.)
+
+## Mapa de palavras (página dona)
+
+Uma única página dona por termo. Volumes do Planejador pelo Windsor (conta 404-812-7952, Brasil, português, 29/11/2026) quando não houver outra data. "Quem aparece hoje" vem do Search Console pelo Windsor, de 24/10 a 28/11/2026 (consulta, página e posição média). Artigo novo nunca mira termo desta tabela; o caminho é revisar a página dona.
+
+| Termo principal e variações | Volume | Página dona | Quem aparece hoje | Observação |
+|---|---|---|---|---|
+| conceito prime, agência conceito prime, conceito prime curitiba | marca | / | / pos. 5,8 | Marca |
+| agência de marketing curitiba; agência de marketing digital curitiba; marketing digital curitiba; agência de publicidade curitiba; agências e empresas de marketing em curitiba | 590; 320; 210; 110 | /blog/agencia-de-marketing-em-curitiba/ (provisório) | Artigo pos. 21 a 38; home só em "agência de publicidade curitiba", pos. 32 | Decisão pendente: passar a dona para a home. Até lá, nenhum artigo novo nesses termos |
+| agência de marketing b2b; agência b2b; agência marketing b2b; agência de marketing digital b2b; agência de marketing para empresas b2b | Planejador 24/10: 100 a 1 mil | /b2b/ | Artigo de Curitiba pos. 14 a 27; /b2b/ pos. 33 a 58 | Conflito: o artigo de Curitiba aparece acima da página dona. Sem artigo novo |
+| agência de marketing industrial; agência de marketing para indústria; google ads para indústria; meta ads para indústria | sem volume medido | /industrial/ | /industrial/ pos. 32 a 46 | |
+| marketing industrial; marketing para indústria; marketing para indústrias; marketing para fábrica; estratégias de marketing para indústria | Planejador 24/10: 100 a 1 mil | /blog/marketing-industrial/ | Mesmo artigo, pos. 13 a 42 | Candidata a revisão |
+| quanto custa anunciar no google; quanto investir em google ads; google ads vale a pena | Planejador 24/10: 100 a 1 mil | /blog/quanto-custa-anunciar-no-google/ | Mesmo artigo, pos. 9 a 67 | As 2.483 impressões em "google quanto custa" e parecidas são busca por voz sem intenção e não contam como sinal |
+| agência de marketing londrina; agência de marketing digital londrina; empresa de marketing em londrina; marketing digital londrina | Planejador 24/10: 100 a 1 mil | /blog/agencia-de-marketing-em-londrina/ | Mesmo artigo, pos. 26 a 51 | |
+| agência de marketing maringá; marketing digital maringá | Planejador 24/10: 10 a 100 | /blog/agencia-de-marketing-em-maringa/ | Mesmo artigo, pos. 34 | |
+| agência de marketing cascavel; marketing digital cascavel | 50; 10 | /blog/agencia-de-marketing-em-cascavel/ | Mesmo artigo, pos. 16 | Cidade do nosso escritório |
+| agência de marketing joinville; marketing industrial em joinville; assessoria de marketing em joinville | Planejador 24/10: 100 a 1 mil | /blog/agencia-de-marketing-em-joinville/ | Mesmo artigo, pos. 2,5 em "marketing industrial em joinville" (42 impressões, 0 clique) | Título de 65 caracteres; candidata a revisão |
+| agência de marketing blumenau; agência de marketing digital em blumenau | Planejador 24/10: 10 a 100 | /blog/agencia-de-marketing-em-blumenau/ | Mesmo artigo, pos. 46 a 58 | |
+| agência de branding curitiba; branding curitiba | sem volume exibido | /blog/agencia-de-branding-em-curitiba/ | Mesmo artigo, pos. 13 em "branding curitiba"; "agência de branding em curitiba" aparece no artigo de Curitiba, pos. 14 | Conflito registrado |
+| marketing b2b; marketing para empresas b2b | Planejador 24/10: 100 a 1 mil | /blog/marketing-b2b/ | Sem impressão relevante | |
+| prospecção b2b; prospecção ativa; prospecção outbound; cadência de prospecção | 320; 1.300; 480 | /blog/prospeccao-b2b/ | Mesmo artigo, pos. 66 a 84 | "Prospecção ativa" e "outbound" entram por revisão desta página antes de virar artigo próprio |
+| leads b2b; geração de leads b2b; comprar lista de leads | Planejador 24/10: 10 a 100 | /blog/leads-b2b/ | Sem impressão relevante | |
+| crm para indústria; crm para indústrias | Planejador 24/10: 10 a 100 | /blog/crm-para-industria/ | Mesmo artigo, pos. 8 a 19 | |
+| crm imobiliário | Planejador 30/10: 1.900 | /blog/crm-imobiliario/ | Sem impressão relevante | |
+| marketing imobiliário curitiba; agência de marketing imobiliário curitiba | Planejador 30/10: Paraná 50 ("marketing imobiliário") | /blog/marketing-imobiliario-em-curitiba/ | Mesmo artigo, pos. 24 | |
+| agência de marketing imobiliário | Planejador 30/10: 140 | /blog/agencia-de-marketing-imobiliario/ | Sem impressão relevante | |
+| tráfego pago para imobiliária; tráfego pago imóveis | Planejador 30/10: 110 | /blog/trafego-pago-para-imobiliaria/ | Mesmo artigo, pos. 31 a 37 | |
+| marketing para construtora; marketing digital para construtora | Planejador 30/10: 110 | /blog/marketing-para-construtora/ | Mesmo artigo, pos. 25 a 61 | |
+| marketing para construtora curitiba | sem volume exibido | /blog/marketing-para-construtora-em-curitiba/ | Sem impressão relevante | |
+| captação de imóveis | Planejador 30/10: 1.000 | /blog/captacao-de-imoveis-no-parana/ | Sem impressão relevante | |
+| marketing para imobiliária cascavel | sem volume exibido | /blog/marketing-para-imobiliaria-em-cascavel/ | Sem impressão relevante | |
+| marketing imobiliário litoral do paraná | sem volume exibido | /blog/marketing-imobiliario-litoral-do-parana/ | Sem impressão relevante | |
+| marketing para transportadora | Planejador 24/10: 10 a 100 | /blog/marketing-para-transportadora/ | Mesmo artigo, pos. 30 | |
+| marketing para agronegócio | Planejador 24/10: 10 a 100 | /blog/marketing-para-agronegocio/ | Sem impressão relevante | |
+| como qualificar um lead; qualificação de leads | sem volume medido | /blog/como-qualificar-um-lead-e-por-que-isso-e-importante/ | Mesmo artigo, pos. 94 | Artigo antigo; candidata a revisão no foco de vender mais |
+| atendimento por telefone; como melhorar o atendimento telefônico | sem volume medido | /blog/9-dicas-para-realizar-o-melhor-atendimento-por-telefone/ | Mesmo artigo, pos. 19 a 85 | Artigo antigo; revisar com ângulo de gestão da equipe |
+| fidelizar e reter clientes | sem volume medido | /blog/fidelizar-e-reter-clientes-estar-presente-e-o-primeiro-passo/ | Sem impressão relevante | Artigo antigo; candidata a revisão. "Pós-venda" (6.600) ainda sem página dona |
+
+### Reservados para páginas de serviço (o blog não cria artigo enquanto estiverem aqui)
+
+| Termo | Volume | Motivo |
+|---|---|---|
+| criação de sites curitiba | 1.600 | Candidata a página de serviço própria |
+| agência de google ads; gestão de google ads | 170; 40 | Candidata a página de serviço própria |
+| crm whatsapp; automação de whatsapp para empresas | 3.600; 20 | Candidata a página de serviço de CRM e automação |
+| consultoria de vendas; assessoria de vendas; consultoria de vendas curitiba | 1.900; 590; 10 | Candidata a página de serviço de consultoria e treinamento comercial |
+| treinamento de vendas para equipe; treinamento de vendas curitiba | 110; 10 | Mesma página de consultoria e treinamento comercial |
+
+Se decidirmos não fazer a página de serviço de algum desses termos, ele sai da reserva e pode virar artigo.
+
+## Revisões
+
+| Data | Página | Motivo (regra da seção 2.1) | Antes (28 dias: impressões, cliques, posição, CTR) | O que mudou |
+|---|---|---|---|---|
+
 ## Publicados
 
 | Data | Frente | Slug | Palavra-chave principal | Local | Fonte do sinal |
