@@ -1366,11 +1366,13 @@ html, body { overflow-x: clip; }
 
 /* ========== FORMULÁRIO "SOLICITE UM DIAGNÓSTICO" (brand.js, initDiagnostico) ========== */
 .diag { display: block; }
-.diag-topo { margin-bottom: 1.25rem; padding-right: 2rem; }
+.diag-topo { margin-bottom: 1rem; padding-right: 2rem; }
 .contact-form-card .diag-topo, .lead-card-inline .diag-topo, .cb-form-card .diag-topo { padding-right: 0; }
-.diag-eyebrow { display: flex; align-items: center; gap: .4rem; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--brand-orange); margin: 0 0 .6rem; }
+.diag-eyebrow { display: flex; align-items: center; gap: .4rem; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--brand-orange); margin: 0 0 .45rem; }
 .diag-titulo { font-family: 'Tachyon', 'Share Tech', sans-serif; font-size: 1.625rem; font-weight: 400; text-transform: uppercase; color: var(--brand-dark); line-height: 1.15; margin: 0 0 .5rem; }
-.diag-desc { font-size: .9375rem; color: #5a5a5a; line-height: 1.55; font-weight: 300; margin: 0 0 1rem; }
+.diag-desc { font-size: .9375rem; color: #5a5a5a; line-height: 1.55; font-weight: 300; margin: 0 0 .85rem; }
+.diag-desc:empty { display: none; }
+.diag-topo .diag-barra { margin-top: .35rem; }
 .diag-desc strong { color: var(--brand-dark); font-weight: 600; }
 .diag-barra { height: 6px; border-radius: 999px; background: var(--brand-gray-100); overflow: hidden; }
 .diag-barra span { display: block; height: 100%; width: 6%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-yellow), var(--brand-orange)); transition: width .45s cubic-bezier(.22, 1, .36, 1); }
@@ -1412,7 +1414,7 @@ html, body { overflow-x: clip; }
 .diag-aviso i { margin-right: .25rem; }
 .diag-erro { color: #c62828; font-size: 14px; margin: .6rem 0 0; min-height: 0; }
 .diag-erro:empty { display: none; }
-.diag-voltar { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem; background: none; border: 0; padding: .25rem 0; font-size: 14px; font-weight: 600; color: var(--brand-gray-400); cursor: pointer; }
+.diag-voltar { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; margin-top: .6rem; background: none; border: 0; padding: .25rem 0; font-size: 14px; font-weight: 600; color: var(--brand-gray-400); cursor: pointer; }
 .diag-voltar:hover { color: var(--brand-dark); }
 .diag-voltar[hidden] { display: none; }
 .diag-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -1420,11 +1422,8 @@ html, body { overflow-x: clip; }
 .diag-campo select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23161616' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.5rem; cursor: pointer; }
 .diag-campo select:invalid, .diag-campo select option[value=""] { color: #6b6b6b; }
 .diag-campo[hidden] { display: none; }
-.diag-nota { font-size: 14px; color: var(--brand-gray-400); line-height: 1.5; margin: .75rem 0 0; text-align: center; }
-.diag--wa .diag-nota { color: #54656f; }
-.diag--porteira .diag-nota { display: none; }
-.diag--porteira .diag-enviar { background: #25d366; color: #fff; }
-.diag--porteira .diag-enviar:hover { background: #1fb85a; }
+.diag--porteira .diag-enviar, .diag--porteira .diag-avancar { background: #25d366; color: #fff; }
+.diag--porteira .diag-enviar:hover, .diag--porteira .diag-avancar:hover { background: #1fb85a; }
 .diag-ok { text-align: center; padding: 1rem 0 .5rem; animation: diag-entra .35s ease; }
 .diag-ok[hidden] { display: none; }
 .diag-ok > i { font-size: 2.75rem; color: #1fa855; margin-bottom: .75rem; display: inline-block; animation: diag-pulo .5s cubic-bezier(.34, 1.56, .64, 1); }

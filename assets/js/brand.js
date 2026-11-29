@@ -29,9 +29,10 @@ function abrirWhatsApp(url, posicao) {
 
 /* ========== FORMULÁRIO "SOLICITE UM DIAGNÓSTICO" ==========
    O mesmo em todas as páginas (inline, popup do site e popup de WhatsApp das LPs).
-   Uma tela só (nov/2026): segmento em lista, nome, empresa e WhatsApp. As três etapas anteriores foram
-   abandonadas depois de 17 dias de campanha em que ninguém clicou no botão principal e só 2 pessoas abriram
-   o popup (Clarity, 73 visitas pagas em /b2b).
+   Duas etapas curtas (29/11/2026): 1) segmento e nome da empresa; 2) nome e WhatsApp.
+   (Antes, de 09/11 a 29/11/2026: uma tela só com os quatro campos; e antes disso três etapas, abandonadas depois
+   de 17 dias de campanha em que ninguém clicou no botão principal e só 2 pessoas abriram o popup, Clarity,
+   73 visitas pagas em /b2b.)
    A pergunta de faturamento saiu do formulário (out/2026); o campo segue existindo no envio, só não é mais preenchido.
    Envio:
    - no site: grava o lead (/api/lead) e abre o WhatsApp com a mensagem pronta;
@@ -77,26 +78,33 @@ function diagHTML(o) {
   const botaoFinal = b2b
     ? '<i class="fas fa-paper-plane" aria-hidden="true"></i> Solicitar diagnóstico gratuito'
     : '<i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar e abrir o WhatsApp';
-  const desc = o.desc || (o.servico ? 'Interesse em <strong>' + diagEsc(o.servico) + '</strong>. Quatro campos e seguimos a conversa com você.' : 'Quatro campos e seguimos a conversa com você.');
+  const desc = o.desc || (o.servico ? 'Interesse em <strong>' + diagEsc(o.servico) + '</strong>.' : '');
   return `
     <div class="diag-topo">
-      <p class="diag-eyebrow"><i class="fas fa-bolt" aria-hidden="true"></i> <span data-diag-dica>Leva menos de 1 minuto</span></p>
+      <p class="diag-eyebrow"><span data-diag-dica>Etapa 1 de 2</span></p>
       <h2 class="diag-titulo" id="${o.tituloId}" data-diag-titulo>Solicite seu diagnóstico gratuito</h2>
       <p class="diag-desc" data-diag-desc>${desc}</p>
+      <div class="diag-barra" aria-hidden="true"><span data-diag-barra></span></div>
     </div>
     <div class="diag-hist" data-diag-hist aria-live="polite">
-      <p class="diag-msg diag-msg--in" data-diag-hist-intro>Olá! 👋 Nos conte quem é você e abrimos a conversa.</p>
+      <p class="diag-msg diag-msg--in" data-diag-hist-intro>Olá! 👋 Qual é a sua empresa?</p>
     </div>
     <fieldset class="diag-etapa" data-etapa="1">
-      <legend class="sr-only">Seus dados</legend>
+      <legend class="sr-only">Sua empresa</legend>
       <div class="diag-campos">
         <label class="diag-campo" data-diag-campo-segmento><span>Segmento da empresa</span><select name="segmento" autocomplete="off">${segs}</select></label>
-        <label class="diag-campo"><span>Seu nome</span><input type="text" name="nome" autocomplete="given-name" placeholder="Primeiro nome" maxlength="80" enterkeyhint="next"></label>
         <label class="diag-campo"><span>Nome da empresa</span><input type="text" name="empresa" autocomplete="organization" placeholder="Empresa" maxlength="120" enterkeyhint="next"></label>
+      </div>
+      <button type="button" class="diag-avancar" data-diag-avancar>Continuar <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </fieldset>
+    <fieldset class="diag-etapa" data-etapa="2" hidden>
+      <legend class="sr-only">Seus dados de contato</legend>
+      <div class="diag-campos">
+        <label class="diag-campo"><span>Seu nome</span><input type="text" name="nome" autocomplete="given-name" placeholder="Primeiro nome" maxlength="80" enterkeyhint="next"></label>
         <label class="diag-campo" data-diag-campo-tel><span>WhatsApp com DDD</span><span class="diag-tel"><span class="diag-ddi" aria-hidden="true">🇧🇷 +55</span><input type="tel" name="telefone" inputmode="tel" autocomplete="tel-national" placeholder="(41) 99999-9999" data-phone-mask enterkeyhint="send"></span></label>
       </div>
       <button type="submit" class="diag-enviar" data-diag-enviar-padrao="${diagEsc(botaoFinal)}">${botaoFinal}</button>
-      <p class="diag-nota">Sem spam e sem lista de e-mail. Falamos com você pelo WhatsApp informado.</p>
+      <button type="button" class="diag-voltar" data-diag-voltar><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar</button>
     </fieldset>
     <p class="diag-erro" data-diag-erro role="alert" aria-live="assertive"></p>
     <input type="hidden" name="pagina" value="${diagEsc(o.pagina)}">
@@ -162,9 +170,14 @@ function initDiagnostico(form) {
   const descEl = form.querySelector('[data-diag-desc]');
   const tituloPadrao = titulo.textContent;
   const descPadrao = descEl.innerHTML;
+  const dica = form.querySelector('[data-diag-dica]');
+  const barra = form.querySelector('[data-diag-barra]');
+  const avancar = form.querySelector('[data-diag-avancar]');
+  const voltar = form.querySelector('[data-diag-voltar]');
   maskPhone(tel);
   let iniciou = false;
   let ocupado = false;
+  let etapaAtual = 1;
 
   /* Porteira de WhatsApp (LPs): nome, empresa e WhatsApp, e a conversa abre no WhatsApp.
      O telefone é obrigatório: sem ele, quem fecha o WhatsApp sem enviar vira lead sem contato. */
@@ -184,7 +197,7 @@ function initDiagnostico(form) {
     form.classList.toggle('diag--porteira', p);
     if (p) {
       titulo.textContent = 'Falar com a gente no WhatsApp';
-      descEl.textContent = 'Nos diga quem é você, a empresa e o seu WhatsApp. Abrimos a conversa já com o nosso comercial.';
+      descEl.textContent = '';
       enviar.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Abrir o WhatsApp';
     } else {
       titulo.textContent = form.dataset.titulo || tituloPadrao;
@@ -193,45 +206,74 @@ function initDiagnostico(form) {
     }
   }
 
+  /* Duas etapas: 1) segmento e empresa; 2) nome e WhatsApp */
   function ir(n, focar) {
-    etapas.forEach(function (e) { e.hidden = false; });
+    etapaAtual = n === 2 ? 2 : 1;
+    etapas.forEach(function (e) { e.hidden = Number(e.dataset.etapa) !== etapaAtual; });
+    if (dica) dica.textContent = 'Etapa ' + etapaAtual + ' de 2';
+    if (barra) barra.style.width = etapaAtual === 1 ? '50%' : '100%';
     erro('');
-    form.dispatchEvent(new CustomEvent('diag:etapa', { detail: { etapa: 1, total: 1 } }));
+    form.dispatchEvent(new CustomEvent('diag:etapa', { detail: { etapa: etapaAtual, total: 2 } }));
     if (focar) {
       setTimeout(function () {
-        const alvo = (!valor('segmento') && form.querySelector('[name="segmento"]')) || form.querySelector('[name="nome"]') || etapas[0];
+        const alvo = etapaAtual === 1
+          ? ((!valor('segmento') && form.querySelector('[name="segmento"]')) || form.querySelector('[name="empresa"]'))
+          : form.querySelector('[name="nome"]');
         if (alvo && alvo.focus) alvo.focus({ preventScroll: true });
       }, 60);
     }
   }
 
-  function validar() {
+  function validarEtapa1() {
     const seg = form.querySelector('[name="segmento"]');
-    const nome = form.querySelector('[name="nome"]');
     const emp = form.querySelector('[name="empresa"]');
     const okSeg = !!valor('segmento');
-    const okNome = nome.value.trim().length >= 2;
     const okEmp = emp.value.trim().length >= 2;
-    const okTel = telefoneValido(tel.value);
-    marcar(seg, okSeg); marcar(nome, okNome); marcar(emp, okEmp); marcar(tel, okTel);
+    marcar(seg, okSeg); marcar(emp, okEmp);
     if (!okSeg) { erro('Escolha o segmento da empresa.'); seg.focus(); return false; }
-    if (!okNome || !okEmp) { erro('Preencha o seu nome e o nome da empresa.'); (okNome ? emp : nome).focus(); return false; }
+    if (!okEmp) { erro('Preencha o nome da empresa.'); emp.focus(); return false; }
+    return true;
+  }
+
+  function validarEtapa2() {
+    const nome = form.querySelector('[name="nome"]');
+    const okNome = nome.value.trim().length >= 2;
+    const okTel = telefoneValido(tel.value);
+    marcar(nome, okNome); marcar(tel, okTel);
+    if (!okNome) { erro('Preencha o seu nome.'); nome.focus(); return false; }
     if (!okTel) { erro('Confira o WhatsApp: precisa ter DDD e o número completo.'); tel.focus(); return false; }
     return true;
   }
 
-  function registrar() {
-    const resumo = valor('nome') + ', da ' + valor('empresa') + ' (' + diagRotulo(DIAG_SEGMENTOS, valor('segmento')) + ')';
-    hist.insertAdjacentHTML('beforeend',
-      '<p class="diag-msg diag-msg--out" data-hist="1">' + diagEsc(resumo) + ' <i class="fas fa-check-double" aria-hidden="true"></i></p>');
+  function msgHist(classe, html) {
+    hist.insertAdjacentHTML('beforeend', '<p class="diag-msg ' + classe + '" data-hist="1">' + html + '</p>');
     if (hist.scrollTo) hist.scrollTo({ top: hist.scrollHeight, behavior: 'smooth' });
     else hist.scrollTop = hist.scrollHeight;
   }
 
-  form.querySelector('[name="nome"]').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); form.querySelector('[name="empresa"]').focus(); }
+  function seguir() {
+    comecar();
+    if (!validarEtapa1()) return;
+    hist.querySelectorAll('[data-hist]').forEach(function (m) { m.remove(); });
+    msgHist('diag-msg--out', diagEsc(valor('empresa') + ' (' + diagRotulo(DIAG_SEGMENTOS, valor('segmento')) + ')') + ' <i class="fas fa-check-double" aria-hidden="true"></i>');
+    msgHist('diag-msg--in', 'Perfeito! Agora o seu nome e WhatsApp.');
+    track('form_etapa', { formulario: form.id || 'diagnostico', pagina: location.pathname, etapa: 2 });
+    ir(2, true);
+  }
+
+  function registrar() {
+    msgHist('diag-msg--out', diagEsc(valor('nome') + ', ' + tel.value.trim()) + ' <i class="fas fa-check-double" aria-hidden="true"></i>');
+  }
+
+  avancar.addEventListener('click', seguir);
+  voltar.addEventListener('click', function () {
+    hist.querySelectorAll('[data-hist]').forEach(function (m) { m.remove(); });
+    ir(1, true);
   });
   form.querySelector('[name="empresa"]').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); seguir(); }
+  });
+  form.querySelector('[name="nome"]').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); tel.focus(); }
   });
   form.addEventListener('input', function (e) { comecar(); if (e.target.classList.contains('is-invalid')) marcar(e.target, true); });
@@ -323,7 +365,9 @@ function initDiagnostico(form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (ocupado) return;
-    if (!validar()) return;
+    if (etapaAtual === 1) { seguir(); return; }
+    if (!validarEtapa1()) { ir(1, false); validarEtapa1(); return; }
+    if (!validarEtapa2()) return;
     const d = coletar();
     if (d.hp) return; /* robô */
     comecar();
