@@ -67,6 +67,14 @@ a{color:inherit}
 .btn-enviar[disabled]{opacity:.7;cursor:wait}
 .form-erro{color:#b00020;font-size:14px;min-height:20px;margin-top:8px;text-align:center}
 .form-nota{font-size:13px;color:#555;text-align:center;margin-top:6px}
+.passo{border:0;min-width:0}
+.passo[hidden]{display:none}
+.passo-titulo{font-size:19px;font-weight:700;color:#111;margin-bottom:14px;line-height:1.25}
+.etapas{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.etapa-txt{font-size:13px;font-weight:700;color:#555;white-space:nowrap;letter-spacing:.02em;text-transform:uppercase}
+.etapa-barra{flex:1;height:6px;background:#cfcfcf;border-radius:4px;overflow:hidden}
+.etapa-barra i{display:block;height:100%;width:50%;background:var(--verde);border-radius:4px;transition:width .3s}
+.btn-voltar{display:block;margin:12px auto 0;background:none;border:0;color:#444;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 /* Serviços */
 .servicos{padding:24px 0 52px}
@@ -210,49 +218,44 @@ a{color:inherit}
       </div>
 
       <form class="card-form" id="form-lead" novalidate aria-label="Receber mais informações">
-        <div class="campo"><label class="sr" for="f-nome">Primeiro nome</label>
-          <input id="f-nome" name="nome" type="text" autocomplete="given-name" placeholder="Primeiro nome" required minlength="2" maxlength="80"></div>
-        <div class="campo"><label class="sr" for="f-email">E-mail</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Qual seu e-mail?" required maxlength="120"></div>
-        <div class="campo"><label class="sr" for="f-empresa">Nome da empresa</label>
-          <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Qual o nome da sua empresa?" required minlength="2" maxlength="120"></div>
-        <div class="campo tel"><label class="sr" for="f-tel">Telefone com DDD</label>
-          <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.5 25.5 10 14 17.5 2.5 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/></svg>
-          <input id="f-tel" name="telefone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Qual seu telefone?" required maxlength="16"></div>
-        <div class="campo"><label class="sr" for="f-fat">Faturamento mensal</label>
-          <select id="f-fat" name="faturamento" required>
-            <option value="" selected disabled>Qual o faturamento mensal da sua empresa?</option>
-            <option value="ate-10k">Até R$ 10 mil</option>
-            <option value="10k-50k">De R$ 10 mil a R$ 50 mil</option>
-            <option value="50k-100k">De R$ 50 mil a R$ 100 mil</option>
-            <option value="100k-500k">De R$ 100 mil a R$ 500 mil</option>
-            <option value="500k-1m">De R$ 500 mil a R$ 1 milhão</option>
-            <option value="1m-5m">De R$ 1 milhão a R$ 5 milhões</option>
-            <option value="acima-5m">Acima de R$ 5 milhões</option>
-            <option value="nao-faturou">Ainda não faturo</option>
-          </select></div>
-        <div class="campo"><label class="sr" for="f-seg">Segmento</label>
-          <select id="f-seg" name="segmento" required>
-            <option value="" selected disabled>Qual o seu segmento?</option>
-            <option value="servicos">Serviço</option>
-            <option value="varejo">Varejo</option>
-            <option value="industria">Indústria</option>
-            <option value="distribuidor">Distribuidor ou atacado</option>
-            <option value="ecommerce">E-commerce</option>
-            <option value="alimentacao">Food Service</option>
-            <option value="educacao">Educação</option>
-            <option value="imobiliario">Imobiliária</option>
-            <option value="saude">Saúde e clínicas</option>
-            <option value="tecnologia">SaaS</option>
-            <option value="financas">Finanças</option>
-            <option value="franquia">Franquia / Franchising</option>
-            <option value="telecom">Telecom</option>
-            <option value="energia-solar">Energia Solar</option>
-            <option value="turismo">Turismo</option>
-            <option value="outros">Outro</option>
-          </select></div>
-        <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn-enviar" type="submit">Receber mais informações</button>
+        <div class="etapas" aria-hidden="true"><span class="etapa-txt" data-etapa-txt>Etapa 1 de 2</span><span class="etapa-barra"><i data-etapa-barra></i></span></div>
+        <fieldset class="passo" data-passo="1">
+          <legend class="passo-titulo">Conte sobre a sua empresa</legend>
+          <div class="campo"><label class="sr" for="f-seg">Segmento</label>
+            <select id="f-seg" name="segmento" required>
+              <option value="" selected disabled>Qual o seu segmento?</option>
+              <option value="servicos">Serviço</option>
+              <option value="varejo">Varejo</option>
+              <option value="industria">Indústria</option>
+              <option value="distribuidor">Distribuidor ou atacado</option>
+              <option value="ecommerce">E-commerce</option>
+              <option value="alimentacao">Food Service</option>
+              <option value="educacao">Educação</option>
+              <option value="imobiliario">Imobiliária</option>
+              <option value="saude">Saúde e clínicas</option>
+              <option value="tecnologia">SaaS</option>
+              <option value="financas">Finanças</option>
+              <option value="franquia">Franquia / Franchising</option>
+              <option value="telecom">Telecom</option>
+              <option value="energia-solar">Energia Solar</option>
+              <option value="turismo">Turismo</option>
+              <option value="outros">Outro</option>
+            </select></div>
+          <div class="campo"><label class="sr" for="f-empresa">Nome da empresa</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Qual o nome da sua empresa?" required minlength="2" maxlength="120"></div>
+          <button class="btn-enviar" type="button" data-avancar>Continuar</button>
+        </fieldset>
+        <fieldset class="passo" data-passo="2" hidden>
+          <legend class="passo-titulo">Para quem retornamos?</legend>
+          <div class="campo"><label class="sr" for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required minlength="2" maxlength="80"></div>
+          <div class="campo tel"><label class="sr" for="f-tel">WhatsApp com DDD</label>
+            <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.5 25.5 10 14 17.5 2.5 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/></svg>
+            <input id="f-tel" name="telefone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Seu WhatsApp com DDD" required maxlength="16"></div>
+          <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn-enviar" type="submit">Receber mais informações</button>
+          <button class="btn-voltar" type="button" data-voltar>Voltar</button>
+        </fieldset>
         <p class="form-erro" role="alert" aria-live="polite"></p>
         <p class="form-nota">Retornamos pelo WhatsApp em horário comercial.</p>
       </form>
@@ -457,11 +460,14 @@ a{color:inherit}
 
   /* Formulário: mesmo envio das LPs do site (/api/lead-b2b do conceitop.com.br), mesma planilha e mesmos valores */
   var ENDPOINT = 'https://conceitop.com.br/api/lead-b2b';
-  var QUALIFICADAS = ['100k-500k', '500k-1m', '1m-5m', 'acima-5m'];
   var form = document.getElementById('form-lead');
   var erroBox = form.querySelector('.form-erro');
-  var botao = form.querySelector('.btn-enviar');
+  var botao = form.querySelector('button[type="submit"]');
   var tel = form.telefone;
+  var passos = form.querySelectorAll('[data-passo]');
+  var etapaTxt = form.querySelector('[data-etapa-txt]');
+  var etapaBarra = form.querySelector('[data-etapa-barra]');
+  var etapaAtual = 1;
   var iniciou = false;
 
   function digitos(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('55') === 0 && d.length > 11) d = d.slice(2); if (d.charAt(0) === '0') d = d.slice(1); return d.slice(0, 11); }
@@ -471,48 +477,62 @@ a{color:inherit}
     if (d.length > 6) r = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
     tel.value = r;
   });
-  form.addEventListener('input', function (e) {
-    if (!iniciou) { iniciou = true; track('form_start', { formulario: 'lp-conceito-prime', pagina: location.hostname + location.pathname, modo: 'formulario' }); }
-    if (e.target.classList.contains('is-invalid')) e.target.classList.remove('is-invalid');
-  });
-  form.addEventListener('change', function (e) { if (e.target.classList.contains('is-invalid')) e.target.classList.remove('is-invalid'); });
+  function inicio() { if (!iniciou) { iniciou = true; track('form_start', { formulario: 'lp-conceito-prime', pagina: location.hostname + location.pathname, modo: 'etapas' }); } }
+  form.addEventListener('input', function (e) { inicio(); if (e.target.classList.contains('is-invalid')) e.target.classList.remove('is-invalid'); });
+  form.addEventListener('change', function (e) { inicio(); if (e.target.classList.contains('is-invalid')) e.target.classList.remove('is-invalid'); });
 
   function marcar(el, ok) { el.classList.toggle('is-invalid', !ok); el.setAttribute('aria-invalid', String(!ok)); return ok; }
-  function validar() {
+  function conferir(lista) {
     var ok = true, primeiro = null;
-    [[form.nome, form.nome.value.trim().length >= 2],
-     [form.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim())],
-     [form.empresa, form.empresa.value.trim().length >= 2],
-     [tel, digitos(tel.value).length >= 10],
-     [form.faturamento, !!form.faturamento.value],
-     [form.segmento, !!form.segmento.value]].forEach(function (p) { if (!marcar(p[0], p[1])) { ok = false; if (!primeiro) primeiro = p[0]; } });
-    if (!ok) { erroBox.textContent = 'Confira os campos destacados.'; primeiro.focus(); }
+    lista.forEach(function (p) { if (!marcar(p[0], p[1])) { ok = false; if (!primeiro) primeiro = p[0]; } });
+    erroBox.textContent = ok ? '' : 'Confira os campos destacados.';
+    if (!ok) primeiro.focus();
     return ok;
   }
+  function validarEtapa1() { return conferir([[form.segmento, !!form.segmento.value], [form.empresa, form.empresa.value.trim().length >= 2]]); }
+  function validarEtapa2() { return conferir([[form.nome, form.nome.value.trim().length >= 2], [tel, digitos(tel.value).length >= 10]]); }
+  function primeiroCampo() { return etapaAtual === 1 ? form.segmento : form.nome; }
+  function irEtapa(n) {
+    etapaAtual = n;
+    [].forEach.call(passos, function (f) { f.hidden = Number(f.getAttribute('data-passo')) !== n; });
+    etapaTxt.textContent = 'Etapa ' + n + ' de 2';
+    etapaBarra.style.width = n === 1 ? '50%' : '100%';
+    erroBox.textContent = '';
+    primeiroCampo().focus({ preventScroll: true });
+  }
+  form.querySelector('[data-avancar]').addEventListener('click', function () {
+    if (!validarEtapa1()) return;
+    track('form_etapa', { formulario: 'lp-conceito-prime', etapa: 1, segmento: form.segmento.value });
+    irEtapa(2);
+  });
+  form.querySelector('[data-voltar]').addEventListener('click', function () { irEtapa(1); });
+  /* Enter na etapa 1 avança em vez de enviar */
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && etapaAtual === 1 && e.target.tagName !== 'BUTTON') { e.preventDefault(); form.querySelector('[data-avancar]').click(); }
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (botao.disabled) return;
-    erroBox.textContent = '';
+    if (etapaAtual === 1) { form.querySelector('[data-avancar]').click(); return; }
     if (form.hp.value) return; /* robô */
-    if (!validar()) return;
-    var qualificado = QUALIFICADAS.indexOf(form.faturamento.value) > -1;
+    if (!validarEtapa1()) { irEtapa(1); validarEtapa1(); return; }
+    if (!validarEtapa2()) return;
     var d = {
-      nome: form.nome.value.trim(), email: form.email.value.trim(), empresa: form.empresa.value.trim(),
-      telefone: tel.value.trim(), faturamento: form.faturamento.value, segmento: form.segmento.value,
-      pagina: location.hostname + location.pathname, origem: 'campanha-google-ads', canal: 'formulario-lp',
-      lead_qualificado: qualificado ? 'sim' : 'nao'
+      nome: form.nome.value.trim(), empresa: form.empresa.value.trim(), telefone: tel.value.trim(),
+      segmento: form.segmento.value, pagina: location.hostname + location.pathname,
+      origem: 'campanha-google-ads', canal: 'formulario-lp'
     };
     for (var k in RASTREIO) d[k] = RASTREIO[k];
     botao.disabled = true; botao.textContent = 'Enviando...';
     var ctrl = window.AbortController ? new AbortController() : null;
-    var limite = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
+    var limite = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined, keepalive: true })
       .then(function (r) {
         clearTimeout(limite);
         if (!r.ok) throw new Error('status ' + r.status);
-        try { sessionStorage.setItem('cp_lead_lp', JSON.stringify({ nome: d.nome, faturamento: d.faturamento, segmento: d.segmento, qualificado: qualificado, pagina: d.pagina, t: Date.now() })); } catch (err) {}
-        track('form_submit', { formulario: 'lp-conceito-prime', pagina: d.pagina, faturamento: d.faturamento, segmento: d.segmento, lead_qualificado: qualificado });
+        try { sessionStorage.setItem('cp_lead_lp', JSON.stringify({ nome: d.nome, segmento: d.segmento, qualificado: false, pagina: d.pagina, t: Date.now() })); } catch (err) {}
+        track('form_submit', { formulario: 'lp-conceito-prime', pagina: d.pagina, segmento: d.segmento });
         location.href = '/obrigado/';
       })
       .catch(function () {
@@ -526,7 +546,7 @@ a{color:inherit}
   document.querySelectorAll('a[href="#topo"]').forEach(function (a) {
     a.addEventListener('click', function () {
       track('cta_click', { posicao: a.getAttribute('data-cta') || 'link-topo' });
-      setTimeout(function () { form.nome.focus({ preventScroll: true }); }, 450);
+      setTimeout(function () { primeiroCampo().focus({ preventScroll: true }); }, 450);
     });
   });
 
